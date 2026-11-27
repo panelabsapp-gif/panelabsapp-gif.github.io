@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy — ScrollRot by Pane Labs</title>
+  <meta name="description" content="Privacy Policy for ScrollRot (com.panelabs.scrollrot) developed by Pane Labs.">
+  <style>
+    :root {
+      --bg: #f3f6fb;
+      --card: #ffffff;
+      --border: #e5e7eb;
+      --text: #111827;
+      --muted: #4b5563;
+      --accent: #007aff;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1120;
+        --card: #111827;
+        --border: #1f2937;
+        --text: #f8fafc;
+        --muted: #94a3b8;
+        --accent: #38bdf8;
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.68;
+      padding: 24px 16px 54px;
+    }
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px 26px;
+    }
+    .top-link {
+      display: inline-block;
+      margin-bottom: 18px;
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .top-link:hover { text-decoration: underline; }
+    h1 { font-size: 28px; letter-spacing: -0.02em; margin-bottom: 6px; }
+    .meta { color: var(--muted); font-size: 13.5px; margin-bottom: 24px; }
+    h2 { font-size: 18px; margin-top: 26px; margin-bottom: 8px; }
+    p { margin-bottom: 12px; color: var(--muted); font-size: 15px; }
+    ul { margin: 0 0 14px 20px; color: var(--muted); font-size: 15px; }
+    li { margin-bottom: 8px; }
+    strong { color: var(--text); }
+    code {
+      background: rgba(127, 127, 127, 0.14);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 13.5px;
+      color: var(--text);
+    }
+    a { color: var(--accent); }
+    .summary-box {
+      background: rgba(0, 122, 255, 0.08);
+      border: 1px solid rgba(0, 122, 255, 0.22);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-bottom: 22px;
+    }
+    .summary-box p { margin-bottom: 0; color: var(--text); font-size: 14.5px; }
+    footer {
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <a class="top-link" href="index.html">&larr; Back to Pane Labs</a>
+    <h1>Privacy Policy</h1>
+    <p class="meta">
+      App: <strong>ScrollRot</strong> (<code>com.panelabs.scrollrot</code>) &bull;
+      Developer: <strong>Pane Labs</strong> &bull;
+      Effective Date: <strong>November 26, 2026</strong>
+    </p>
+
+    <div class="summary-box">
+      <p>
+        <strong>Plain-English Summary:</strong> ScrollRot runs 100% locally on your Android device. Pane Labs does not operate user accounts, does not run backend servers, and does not collect, sell, or store your app usage history, screen contents, or sensor data. Optional rewarded ads and Pro upgrades are handled by Google AdMob and Google Play Billing.
+      </p>
+    </div>
+
+    <h2>1. Information Pane Labs Collects</h2>
+    <p>
+      Pane Labs does <strong>not</strong> collect, transmit, or store personally identifiable information on Pane Labs servers. Your app settings—such as selected watched apps, timer durations, visual effect styles, Kid-Proof Mode preferences, and local pass expiry timestamps—are stored strictly on your device using Android local storage (<code>SharedPreferences</code>).
+    </p>
+    <p>
+      If you email us directly at <a href="mailto:panelabs.app@gmail.com">panelabs.app@gmail.com</a> for customer support, we use your email address and message solely to reply to your support request.
+    </p>
+
+    <h2>2. Android Permissions &amp; On-Device Sensors</h2>
+    <p>ScrollRot requests only the permissions needed for its core visual screen-time features. All processing occurs strictly in real time on your device:</p>
+    <ul>
+      <li><strong>Usage Access (<code>PACKAGE_USAGE_STATS</code>):</strong> Used locally to check which selected app is currently in the foreground so ScrollRot knows when to start or pause your configured timer. ScrollRot does not read your screen content, messages, keystrokes, or browsing history, and never uploads usage statistics off your device.</li>
+      <li><strong>Display Over Other Apps (<code>SYSTEM_ALERT_WINDOW</code>):</strong> Used exclusively to render non-interactive visual screen effects (such as glass cracks, display glitch lines, or liquid effects) on top of watched apps. The overlay is non-touchable and never intercepts taps or passwords.</li>
+      <li><strong>Foreground Service &amp; Notifications (<code>FOREGROUND_SERVICE_SPECIAL_USE</code>, <code>POST_NOTIFICATIONS</code>):</strong> Keeps the active screen-time timer running reliably while armed and shows an ongoing status notification as required by Android.</li>
+      <li><strong>Device Sensors (Accelerometer, Proximity, Ambient Light):</strong> Used locally only when visual effects or Kid-Proof parent exits are active (for tilt-reactive liquid animation, Shake 4x exit, or Cover Top Sensor 3s exit). Sensor readings are discarded immediately in memory and never logged or transmitted.</li>
+    </ul>
+
+    <h2>3. Third-Party Services (Ads &amp; In-App Purchases)</h2>
+    <p>While Pane Labs collects no personal data directly, ScrollRot integrates two trusted Google SDKs that may process limited technical data under their own privacy policies, encrypted in transit:</p>
+    <ul>
+      <li><strong>Google AdMob &amp; Google User Messaging Platform (UMP):</strong> Used to serve optional rewarded video ads (for unlocking a temporary 24-hour Pro Pass). Google AdMob may collect Device or other IDs (such as the Android Advertising ID), approximate location derived from IP address, app interaction signals, and crash/diagnostic metrics to serve, measure, and prevent fraud on ads. Users in the EEA, UK, and applicable regions can manage ad consent preferences anytime via the <strong>Ad Privacy</strong> link inside ScrollRot. See <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a> and <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">How Google uses data in partner apps</a>.</li>
+      <li><strong>Google Play Billing:</strong> Used to process the optional one-time <strong>ScrollRot Pro Lifetime</strong> purchase (<code>scrollrot_pro_lifetime</code>) and restore owned purchases. Pane Labs never receives or sees your payment card or bank details; all billing and purchase history is managed securely by Google Play.</li>
+    </ul>
+
+    <h2>4. Target Audience &amp; Children's Privacy</h2>
+    <p>
+      ScrollRot is a digital wellbeing and parenting utility intended to be installed, configured, and operated by adults (18+) and parents/guardians. Although <strong>Kid-Proof Mode</strong> helps parents encourage children to put down a shared device, the app is not directed to children under 13 and Pane Labs does not knowingly collect personal information from children.
+    </p>
+
+    <h2>5. Data Retention &amp; Deletion</h2>
+    <p>
+      Because Pane Labs stores all app preferences locally on your device, you can delete all ScrollRot app data at any time by clearing the app's storage in Android Settings or uninstalling ScrollRot. You can also reset or delete your Android Advertising ID in your device's <strong>Settings &rarr; Google &rarr; Ads</strong> menu. If you previously emailed support and want your email thread deleted, contact us at <a href="mailto:panelabs.app@gmail.com">panelabs.app@gmail.com</a>.
+    </p>
+
+    <h2>6. Changes to This Policy</h2>
+    <p>
+      We may update this Privacy Policy from time to time to reflect app updates or legal requirements. Any changes will be posted on this page with an updated Effective Date.
+    </p>
+
+    <h2>7. Contact Us</h2>
+    <p>
+      If you have questions about this Privacy Policy or ScrollRot's privacy practices, contact:<br>
+      <strong>Pane Labs</strong><br>
+      Email: <a href="mailto:panelabs.app@gmail.com">panelabs.app@gmail.com</a>
+    </p>
+
+    <footer>
+      &copy; 2026 Pane Labs. All rights reserved.
+    </footer>
+  </main>
+</body>
+</html>

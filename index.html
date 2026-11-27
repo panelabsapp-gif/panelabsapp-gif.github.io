@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ScrollRot by Pane Labs — Screen-Time &amp; Kid-Proof Guard</title>
+  <meta name="description" content="ScrollRot by Pane Labs is an on-device Android digital wellbeing and parenting tool that adds realistic visual screen-wear effects when app timers run out.">
+  <style>
+    :root {
+      --bg-1: #eef2f7;
+      --bg-2: #dce6f2;
+      --card: rgba(255, 255, 255, 0.76);
+      --card-border: rgba(255, 255, 255, 0.85);
+      --text: #111827;
+      --muted: #4b5563;
+      --accent: #007aff;
+      --accent-soft: rgba(0, 122, 255, 0.12);
+      --green: #16a34a;
+      --orange: #ea580c;
+      --shadow: 0 14px 36px rgba(15, 23, 42, 0.08);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg-1: #090d16;
+        --bg-2: #111827;
+        --card: rgba(30, 41, 59, 0.62);
+        --card-border: rgba(255, 255, 255, 0.12);
+        --text: #f8fafc;
+        --muted: #94a3b8;
+        --accent: #38bdf8;
+        --accent-soft: rgba(56, 189, 248, 0.16);
+        --green: #22c55e;
+        --orange: #fb923c;
+        --shadow: 0 18px 42px rgba(0, 0, 0, 0.42);
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text);
+      background: radial-gradient(circle at 12% 10%, var(--bg-2), var(--bg-1) 62%);
+      min-height: 100vh;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 28px 18px 56px;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 26px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .logo-dot {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #16a34a, #007aff);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 700;
+      font-size: 18px;
+      box-shadow: 0 8px 20px rgba(0, 122, 255, 0.25);
+    }
+    .brand-name { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
+    .brand-sub { font-size: 12.5px; color: var(--muted); }
+    nav { display: flex; gap: 10px; flex-wrap: wrap; }
+    .pill {
+      display: inline-block;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 9px 16px;
+      border-radius: 999px;
+      color: var(--text);
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .pill:hover { transform: translateY(-1px); }
+    .pill.primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: transparent;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      padding: 26px 24px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-size: clamp(28px, 5vw, 40px);
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      margin-bottom: 12px;
+    }
+    .lead {
+      font-size: 16.5px;
+      color: var(--muted);
+      max-width: 640px;
+      margin-bottom: 20px;
+    }
+    .cta-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    h2 {
+      font-size: 19px;
+      letter-spacing: -0.015em;
+      margin-bottom: 12px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    .feature {
+      padding: 16px;
+      border-radius: 16px;
+      background: rgba(127, 127, 127, 0.07);
+      border: 1px solid var(--card-border);
+    }
+    .feature h3 { font-size: 15.5px; margin-bottom: 6px; }
+    .feature p { font-size: 13.8px; color: var(--muted); }
+    .tag-green { color: var(--green); font-weight: 600; }
+    .tag-orange { color: var(--orange); font-weight: 600; }
+    ul.clean {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      font-size: 14.5px;
+      color: var(--muted);
+    }
+    ul.clean li strong { color: var(--text); }
+    footer {
+      text-align: center;
+      margin-top: 26px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    footer a { color: var(--accent); text-decoration: none; font-weight: 500; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo-dot">SR</div>
+        <div>
+          <div class="brand-name">Pane Labs</div>
+          <div class="brand-sub">Independent Android Utility Studio</div>
+        </div>
+      </div>
+      <nav>
+        <a class="pill" href="privacy.html">Privacy Policy</a>
+        <a class="pill primary" href="mailto:panelabs.app@gmail.com">Support</a>
+      </nav>
+    </header>
+
+    <section class="card">
+      <span class="badge">Android 16 Ready &bull; 100% On-Device</span>
+      <h1>ScrollRot: Break the Scroll Loop Without the Fight.</h1>
+      <p class="lead">
+        ScrollRot gently discourages mindless scrolling and helps parents end kids' screen-time tantrums by gradually layering realistic, harmless visual screen effects when a set app timer runs out.
+      </p>
+      <div class="cta-row">
+        <a class="pill primary" href="privacy.html">Read Privacy Policy</a>
+        <a class="pill" href="mailto:panelabs.app@gmail.com?subject=ScrollRot%20Support">Email Pane Labs</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Core Features</h2>
+      <div class="grid">
+        <div class="feature">
+          <h3>Realistic Visual Overlays</h3>
+          <p>Procedural glass cracks, OLED display lines, LCD ink bleed, and tilt-reactive Liquid Rot drawn locally on your screen—zero harm to your actual display.</p>
+        </div>
+        <div class="feature">
+          <h3><span class="tag-orange">Kid-Proof Mode</span></h3>
+          <p>Designed for parents and guardians. Keeps effects active across apps until cleared with a discreet parent exit (3-second app hold, cover top sensor, or firm shake).</p>
+        </div>
+        <div class="feature">
+          <h3><span class="tag-green">100% Private &amp; Offline</span></h3>
+          <p>No Pane Labs account, no cloud database, and no screen recording. App timer checks and sensor logic stay strictly on your Android device.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Quick Support &amp; Safety Info</h2>
+      <ul class="clean">
+        <li><strong>Instant Disarm:</strong> Opening ScrollRot automatically hides visual overlays so you can clear the screen or disarm the guard anytime.</li>
+        <li><strong>Safety Exclusions:</strong> Emergency dialer and phone call screens are always excluded from monitoring.</li>
+        <li><strong>Package ID:</strong> <code>com.panelabs.scrollrot</code></li>
+        <li><strong>Developer Contact:</strong> <a href="mailto:panelabs.app@gmail.com" style="color:var(--accent);text-decoration:none;font-weight:600;">panelabs.app@gmail.com</a></li>
+      </ul>
+    </section>
+
+    <footer>
+      <p>&copy; 2026 Pane Labs &bull; <a href="privacy.html">Privacy Policy</a> &bull; <a href="mailto:panelabs.app@gmail.com">panelabs.app@gmail.com</a></p>
+    </footer>
+  </div>
+</body>
+</html>
